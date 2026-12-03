@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KrilLiNgun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ THE BUILDING ============ -->
+  <section class="scene" id="scene" aria-label="Your building">
+    <div class="stars" id="stars"></div>
+    <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+    <div class="scene-layer" id="sceneLayer" aria-hidden="true"></div>
+
+    <div class="world" id="world">
+      <div class="tower">
+        <div class="cap crane" id="crane" aria-hidden="true">
+          <svg viewBox="0 0 140 74" width="140" height="74">
+            <g stroke="#e3a21a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="40" y1="74" x2="40" y2="8"/>
+              <line x1="48" y1="74" x2="48" y2="12"/>
+              <path d="M40 66 L48 58 L40 50 L48 42 L40 34 L48 26 L40 18"/>
+              <line x1="6" y1="14" x2="136" y2="14"/>
+              <path d="M8 14 L44 2 L136 14"/>
+            </g>
+            <rect x="6" y="15" width="16" height="10" rx="1" fill="#5b6470"/>
+            <g class="hook">
+              <line x1="112" y1="14" x2="112" y2="46" stroke="#2b3340" stroke-width="1.2"/>
+              <path d="M112 46 v5 a3 3 0 1 1 -5 -2" stroke="#2b3340" stroke-width="1.8" fill="none"/>
+            </g>
+          </svg>
+        </div>
+        <div class="cap spire" id="spire" hidden aria-hidden="true">
+          <svg viewBox="0 0 140 74" width="140" height="74">
+            <line x1="70" y1="4" x2="70" y2="40" stroke="#6b7380" stroke-width="2.5"/>
+            <circle class="beacon" cx="70" cy="4" r="3.5" fill="#ff4d3d"/>
+            <path d="M46 74 L52 46 L88 46 L94 74 Z" fill="#8792a3"/>
+            <path d="M56 46 L62 34 L78 34 L84 46 Z" fill="#a2acbb"/>
+          </svg>
+        </div>
+        <div class="floors" id="floors"></div>
+        <div class="lobby"><span class="door"></span></div>
+      </div>
+    </div>
+
+    <div class="ground"></div>
+
+    <div class="altimeter">
+      <div><span id="altPoints">0</span><small>points</small></div>
+      <div><span id="altFloors">0</span><small>floors</small></div>
+    </div>
+  </section>
+
+  <!-- ============ THE GAME ============ -->
+  <main class="panel">
+    <header class="titleblock">
+      <div class="tb-cell tb-project"><label>Project</label><span id="tbProject">Kril Li + Ngun</span></div>
+      <div class="tb-cell"><label>Client</label><span id="tbClient">—</span></div>
+      <div class="tb-cell"><label>Sheet</label><span id="tbSheet">A-00</span></div>
+      <div class="tb-cell"><label>Scale</label><span>Rarity : Height</span></div>
+    </header>
+
+    <!-- Start -->
+    <section class="screen" id="screen-start">
+      <h1 class="headline" id="startTitle">KrilLiNgun</h1>
+      <div class="couple" id="couple" hidden></div>
+      <p class="lede" id="startDescription"></p>
+      <p class="sub-lede">How well do you know <strong id="startSubject">them</strong>?</p>
+      <ol class="rules">
+        <li><span id="ruleCount">7</span> categories, <span id="ruleSeconds">30</span> seconds each. Guess as many times as you like before time runs out.</li>
+        <li>Name the <em>most obscure</em> answer you can think of. Typos are fine, we'll ask.</li>
+        <li>Rarer answers score more points, and every 10 points adds a floor.</li>
+      </ol>
+      <ul class="ladder" id="ladder"></ul>
+
+      <form class="start-form" id="startForm" autocomplete="off" novalidate>
+        <label class="mono" for="playerName">Your name</label>
+        <div class="start-row">
+          <input class="guess-input" id="playerName" type="text" maxlength="20"
+                 placeholder="Enter your name" autocomplete="nickname" spellcheck="false">
+          <button class="btn btn-primary" type="submit">Break ground</button>
+        </div>
+        <p class="feedback bad" id="nameError" role="alert"></p>
+      </form>
+
+      <section class="board">
+        <h3 class="mono board-title">Top builders <span class="board-scope" id="boardScopeStart"></span></h3>
+        <ol class="board-list" id="boardStart"></ol>
+      </section>
+    </section>
+
+    <!-- Question -->
+    <section class="screen" id="screen-question" hidden>
+      <div class="progress">
+        <span class="mono" id="progressLabel">Category 1 / 7</span>
+        <div class="pips" id="pips"></div>
+      </div>
+
+      <div class="timer" id="timer">
+        <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+        <span class="timer-num" id="timerNum">30</span>
+      </div>
+
+      <h2 class="prompt" id="prompt"></h2>
+      <p class="hint" id="qDescription" hidden></p>
+
+      <form class="guess-form" id="guessForm" autocomplete="off">
+        <input class="guess-input" id="guessInput" type="text" placeholder="Type an answer…"
+               aria-label="Your answer" spellcheck="false" autocapitalize="off">
+        <button class="btn btn-primary" type="submit">Build</button>
+      </form>
+
+      <div class="guess-meta" id="guessMeta">
+        <button class="link-btn" type="button" id="skipBtn">Skip category</button>
+      </div>
+
+      <ul class="misses" id="misses"></ul>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+      <div class="suggest" id="suggest" hidden>
+        <p>Did you mean <strong id="suggestName"></strong>?</p>
+        <div class="suggest-actions">
+          <button class="btn btn-primary" type="button" id="suggestYes">Yes</button>
+          <button class="btn btn-ghost" type="button" id="suggestNo">No, I meant what I typed</button>
+        </div>
+      </div>
+
+      <div class="result" id="result" hidden></div>
+    </section>
+
+    <!-- End -->
+    <section class="screen" id="screen-end" hidden>
+      <p class="mono eyebrow">Topped out</p>
+      <h1 class="headline"><span id="endPoints">0</span> points</h1>
+      <p class="lede"><span id="endFloors">0</span> floors · <span id="endMeters">0</span> m tall · <span id="endRank">—</span></p>
+      <p class="sub" id="endOf"></p>
+      <ol class="summary" id="summary"></ol>
+
+      <section class="board">
+        <h3 class="mono board-title">Top builders <span class="board-scope" id="boardScopeEnd"></span></h3>
+        <p class="board-status" id="boardStatus"></p>
+        <ol class="board-list" id="boardEnd"></ol>
+      </section>
+
+      <div class="end-actions">
+        <button class="btn btn-primary" id="againBtn">Build again</button>
+        <button class="btn btn-ghost" id="copyBtn">Copy result</button>
+        <button class="link-btn" type="button" id="homeBtn">Change name</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="js/questions.js"></script>
+<script src="js/matcher.js"></script>
+<script src="js/leaderboard.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

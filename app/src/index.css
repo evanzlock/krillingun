@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-ipa: "Charis SIL", "Doulos SIL", "Gentium Plus", "Segoe UI", "Lucida Sans Unicode", serif;
+}
+
+/* shadcn/ui tokens (dark only) */
+:root {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: rgb(23 23 23 / 0.55);
+  --card-foreground: #fafafa;
+  --primary: #fbbf24;
+  --primary-foreground: #0a0a0a;
+  --secondary: #171717;
+  --secondary-foreground: #fafafa;
+  --muted: #171717;
+  --muted-foreground: #94a3b8;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #f87171;
+  --border: #262626;
+  --input: #262626;
+  --ring: #fbbf24;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: dark; }
+  body { @apply bg-background font-sans text-slate-400 antialiased; }
+  h1, h2, h3, h4 { @apply font-heading text-white tracking-tight; }
+}
+
+/* ------------------------------------------------------------------
+   Building floors: one architectural style per rarity tier
+   ------------------------------------------------------------------ */
+.floor {
+  --floor-h: 28px;
+  position: relative;
+  height: var(--floor-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 8px;
+  box-shadow: inset 0 -1px rgb(0 0 0 / 0.35);
+}
+.floor .win { display: block; position: relative; }
+
+/* 10: Concrete block */
+.floor-basic {
+  background-color: #444b57;
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.07), transparent 30%, transparent 70%, rgb(0 0 0 / 0.25));
+}
+.floor-basic .win { width: 12px; height: 14px; border-radius: 2px; background: #1b212b; }
+.floor-basic .win.lit { background: #fcd88a; box-shadow: 0 0 6px rgb(252 216 138 / 0.45); }
+
+/* 30: Brick walk-up */
+.floor-common {
+  background-color: #7a3324;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.06), transparent 30%, transparent 70%, rgb(0 0 0 / 0.28));
+}
+.floor-common .win { width: 12px; height: 18px; border-radius: 6px 6px 1px 1px; background: #22120d; outline: 1.5px solid #d9b79b; }
+.floor-common .win.lit { background: #ffcf7a; }
+
+/* 60: Glass curtain wall */
+.floor-rare {
+  gap: 1px;
+  padding: 0 4px;
+  justify-content: stretch;
+  background: linear-gradient(90deg, #0a3550, #0e5a80 50%, #0a3550);
+}
+.floor-rare .win { flex: 1; height: calc(var(--floor-h) - 4px); background: rgb(14 165 233 / 0.14); border-right: 1px solid rgb(186 230 253 / 0.35); }
+.floor-rare .win.lit { background: rgb(125 211 252 / 0.5); }
+
+/* 85: Art Deco */
+.floor-deep { background: linear-gradient(90deg, #7d5f24, #e0b458 50%, #7d5f24); }
+.floor-deep .win { width: 8px; height: calc(var(--floor-h) - 6px); background: #2a2010; box-shadow: 0 0 0 2px rgb(255 240 200 / 0.22); }
+.floor-deep .win.lit { background: #fff1c4; box-shadow: 0 0 8px rgb(255 241 196 / 0.7); }
+
+/* 100: Parametric crown */
+.floor-krill {
+  background: linear-gradient(110deg, #be185d, #f472b6 35%, #fbcfe8 50%, #f472b6 65%, #be185d);
+  background-size: 300% 100%;
+  animation: shimmer 4s linear infinite;
+}
+.floor-krill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.28) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.28) 0 1px, transparent 1px 12px);
+}
+.floor-krill .win { width: 10px; height: 10px; transform: rotate(45deg); background: rgb(80 7 36 / 0.6); }
+.floor-krill .win.lit { background: #fff; box-shadow: 0 0 8px #fff; }
+
+@keyframes shimmer { to { background-position: -300% 0; } }
+
+/* Crane lattice */
+.lattice-v {
+  background: repeating-linear-gradient(45deg, transparent 0 6px, #f59e0b 6px 8px);
+  border-left: 2px solid #fbbf24;
+  border-right: 2px solid #fbbf24;
+}
+.lattice-h {
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, #f59e0b 6px 8px);
+  border-top: 2px solid #fbbf24;
+  border-bottom: 2px solid #fbbf24;
+}
+
+/* Distant city windows */
+.city-windows {
+  background-image: radial-gradient(rgb(253 224 71 / var(--lit, 0.3)) 1px, transparent 1.6px);
+  background-size: 8px 10px;
+  background-position: 3px 4px;
+}
